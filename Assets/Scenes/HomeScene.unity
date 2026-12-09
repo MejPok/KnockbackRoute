@@ -16523,6 +16523,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1557610410220454224, guid: 2685bf90ffb154741b8b166125b88ac2, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1557610410220454224, guid: 2685bf90ffb154741b8b166125b88ac2, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -479958041
+      objectReference: {fileID: 0}
+    - target: {fileID: 1557610410220454224, guid: 2685bf90ffb154741b8b166125b88ac2, type: 3}
+      propertyPath: m_Parameters.generateLightingData
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1724954596342177366, guid: 2685bf90ffb154741b8b166125b88ac2, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.7071068
@@ -16626,12 +16638,12 @@ MonoBehaviour:
   m_ComponentVersion: 2
   m_LightType: 3
   m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0.295
+  m_FalloffIntensity: 0.136
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 1.52
   m_LightVolumeIntensity: 0.02
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 455285d7
+  m_ApplyToSortingLayers: 455285d7e76b64e300000000
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
