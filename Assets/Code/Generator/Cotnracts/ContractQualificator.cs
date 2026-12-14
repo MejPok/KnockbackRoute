@@ -57,6 +57,11 @@ public class ContractQualificator
                 
             }
 
+            if(possibleRooms.Count == 0)
+            {
+                Debug.LogWarning("NO CANDIDATE IN THE CONTRACT FOUND");
+            }
+
             Shuffler.Shuffle(possibleRooms, decider.random);
 
             qualifiedRooms.Add(possibleRooms);

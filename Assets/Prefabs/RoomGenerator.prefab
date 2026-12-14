@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &994155994325781106
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 901480050134878574}
+  - component: {fileID: 171497347938423625}
+  - component: {fileID: 9136542467835088185}
+  - component: {fileID: 487142102206068323}
+  - component: {fileID: 1688814730648095453}
+  m_Layer: 0
+  m_Name: RoomGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &901480050134878574
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994155994325781106}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.81719, y: -0.20951, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &171497347938423625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994155994325781106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7636a1b139736d74c9e9a8844a65d9fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomGenerator
+  roomCount: 100
+  roomsGenerated: 0
+  generatedRoomsRoot: {fileID: 0}
+  maxGenerationAttempts: 1000
+  GenerateRoomsAhead: 5
+  maxAddedRollbackSections: 10
+  addedRollbackSections: 10
+  generateOnStart: 1
+  contractNumber: 0
+  contractPhase: 0
+  StepSpawnCD: 0.01
+  corruption: {fileID: 0}
+--- !u!114 &9136542467835088185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994155994325781106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f50efd9055ea0ad43a12effd855c4421, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomDecider
+  Difficulty: 1
+  Rooms:
+  - {fileID: 11400000, guid: 921d03f39ecf84a4c97da060aa17f154, type: 2}
+  - {fileID: 11400000, guid: a493f45179a1bcb4d8dc8172724f6751, type: 2}
+  - {fileID: 11400000, guid: 9176069fadd5630459949611195bb99b, type: 2}
+  - {fileID: 11400000, guid: 39b26287062d5304389444e6df3cb83d, type: 2}
+  - {fileID: 11400000, guid: 590713f6a9567a849b8d07f9359ee676, type: 2}
+  - {fileID: 11400000, guid: 9cb65e569f3b1d649af8f0ff585f1eb9, type: 2}
+  - {fileID: 11400000, guid: 5dd1763ece8ef2a4587ea2aef5a2ba33, type: 2}
+  - {fileID: 11400000, guid: ea4680b403425e843b0ebe6024b550c2, type: 2}
+  - {fileID: 11400000, guid: 9ce7db38ee90da0458ba74f0385cbb76, type: 2}
+  - {fileID: 11400000, guid: b3ffbd400a2270d4b8a7122611beaf6a, type: 2}
+  createSeedOnStart: 1
+  seed: 0
+  possibleContracts:
+  - {fileID: 11400000, guid: 640fe6f804da26c4fbe431158caf737e, type: 2}
+  - {fileID: 11400000, guid: 7b7456628b593604aada7b6090140f20, type: 2}
+  - {fileID: 11400000, guid: 46e879579d397b74fa5f219e15848011, type: 2}
+  - {fileID: 11400000, guid: 3d5ba9aa0c1c9f34cbf3327c1007771b, type: 2}
+  contractFinished: 0
+--- !u!114 &487142102206068323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994155994325781106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37662e25eb4a82d4796ed7404707de89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomPlacer
+  lastExit: {fileID: 0}
+--- !u!114 &1688814730648095453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994155994325781106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e259f63bcedd194b83e81df7124870b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WinPlacer
+  winPrefab: {fileID: 5545293102129407512, guid: 09286dd1db638cd4eb54592b6001f843, type: 3}

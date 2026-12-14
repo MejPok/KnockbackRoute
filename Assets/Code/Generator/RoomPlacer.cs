@@ -40,12 +40,12 @@ public class RoomPlacer : MonoBehaviour
         int maxAttempts, int minimumRoomCountToKeep)
     {
         roomRoot = root;
-        if (roomRoot == null || targetRoomCount <= 0) return false;
+        if (roomRoot == null || targetRoomCount <= 0) return false; //jestli jsou divne nastavene hodnoty tak negenerovat
 
         minimumRoomCountToKeep = Mathf.Clamp(minimumRoomCountToKeep, 1, roomRoot.childCount);
         if (roomRoot.childCount >= targetRoomCount) return true;
 
-        if (!CanGenerate(candidates)) return false;
+        if (!CanGenerate(candidates)) return false; //znova divne nastaveni check
 
         int attemptsRemaining = Mathf.Max(1, maxAttempts);
         while (HasMoreRoomsToPlace(targetRoomCount) && attemptsRemaining > 0)
@@ -96,13 +96,21 @@ public class RoomPlacer : MonoBehaviour
         {
             RoomDefinition candidate = frame.candidates[frame.nextCandidate++];
             attemptsRemaining--;
-            if (!TryPlaceRoom(candidate)) continue;
+
+            if (!TryPlaceRoom(candidate))
+            {
+                Debug.LogWarning($"Room placement try was unsuccesful. Candidate: {candidate.name}");
+                continue;
+            }
+
 
             int roomsToCheck = Mathf.Min(LookaheadRoomCount, targetRoomCount - roomRoot.childCount);
             if (HasValidContinuation(candidates, roomsToCheck, ref attemptsRemaining)) return true;
+            
 
             RemoveLastRoom();
         }
+        Debug.LogWarning("No proper candidate found or not enough attempts remaining.");
         return false;
     }
 
@@ -162,8 +170,10 @@ public class RoomPlacer : MonoBehaviour
         if (definition == null || definition.prefab == null) return false;
 
         GameObject room = Instantiate(definition.prefab, roomRoot);
+
         if (!TryGetPlacementParts(room, out RoomConnector entry, out RoomConnector exit, out BoxCollider2D[] footprints))
         {
+            Debug.LogWarning($"{definition.name} couldnt be placed because of invalid parts");
             DestroyRoom(room);
             return false;
         }
@@ -172,6 +182,7 @@ public class RoomPlacer : MonoBehaviour
         Physics2D.SyncTransforms();
         if (OverlapsPlacedRoom(footprints))
         {
+            Debug.LogWarning($"{definition.name} couldnt be placed because of overlapping.");
             DestroyRoom(room);
             Physics2D.SyncTransforms();
             return false;

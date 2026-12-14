@@ -154,11 +154,13 @@ public class RoomGenerator : MonoBehaviour
         int startingContractPhase = contractPhase;
 
         int targetRoomCount = Mathf.Min(roomCount, startingRoomCount + roomsForStep);
+
         bool generated = placer.GenerateRoomsUpToCount(
             decider.ContractStepCandidates(contractPhase), generatedRoomsRoot, targetRoomCount,
             maxGenerationAttempts, startingRoomCount);
 
         roomsGenerated = placer.RoomsPlaced;
+
         if (!generated)
         {
             RollbackFailedSection();
@@ -192,9 +194,9 @@ public class RoomGenerator : MonoBehaviour
     int successfulRollbacks = 0;
     private void RollbackFailedSection()
     {
-        int minimumRoomsToKeep = GetRollbackBoundary(out int firstSectionToKeep);
-        int roomsToRemove = Mathf.Max(0, placer.RoomsPlaced - minimumRoomsToKeep);
-        int removedRooms = placer.RollbackLastRooms(roomsToRemove);
+        int minimumRoomsToKeep = GetRollbackBoundary(out int firstSectionToKeep); //kam az se muzou mazat sekce
+        int roomsToRemove = Mathf.Max(0, placer.RoomsPlaced - minimumRoomsToKeep); //
+        int removedRooms = placer.RollbackLastRooms(roomsToRemove); //znici mistnosti
         int removedSections = generatedSections.Count - firstSectionToKeep;
 
         if (removedSections > 0)
@@ -231,19 +233,22 @@ public class RoomGenerator : MonoBehaviour
         if (timer >= StepSpawnCD)
         {
             timer = 0;
-            bool success = GenerateNextSection();
-            if (success)
+            bool success = GenerateNextSection(); //kazdy step generuje dalsi sekci
+
+            if (success) 
             {
-                successfulRollbacks++;
+                successfulRollbacks++; //kdyz se sekce dobre vygeneruje tak gut
             }
             else
             {
-                failedRollback++;
-                successfulRollbacks = 0;
-                lastFailedRoomRollback = roomsGenerated;
+                failedRollback++; //nepodarilo se vygenerovat
             }
-            
-            if (failedRollback >= 10) addedRollbackSections = Mathf.Min(addedRollbackSections + 1, maxAddedRollbackSections);
+
+            if (failedRollback >= 5) //jestli se nepodarilo vygenerovat vice jak desetkrat, tak zvysit kolik sekci se vraci pri nepodareni
+            {
+                addedRollbackSections = Mathf.Min(addedRollbackSections + 1, maxAddedRollbackSections); 
+                failedRollback = 0;
+            };
 
             if(successfulRollbacks > rollbackSections)
             {

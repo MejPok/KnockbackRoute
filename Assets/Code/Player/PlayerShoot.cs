@@ -1,3 +1,4 @@
+using Assets.Code.Player;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -38,8 +39,8 @@ public class PlayerShoot : MonoBehaviour
     private void SceneManager_activeSceneChanged(Scene arg0, Scene arg1)
     {
         transform.position = new Vector2(0, 1);
-        GetComponent<PlayerCorruptionHp>().InsideCorruption = false;
-        GetComponent<PlayerCorruptionHp>().Hp = GetComponent<PlayerCorruptionHp>().maxHp;
+        GetComponent<CorruptionDamageDealer>().InsideCorruption = false;
+        GetComponent<PlayerHealth>().Hp = GetComponent<PlayerHealth>().maxHp;
         bulletInventory = GetComponent<BulletInventory>();
         bulletInventory.NormalBulletsCount = 50;
     }
@@ -221,7 +222,7 @@ public class PlayerShoot : MonoBehaviour
     void SpeedControl()
     {
 
-        float currentMaxVelocity = maxVelocity + (enableVelocityBoost ? temporaryVelocityBoost : 0f) * (2 - GetComponent<PlayerCorruptionHp>().HpPercentage());
+        float currentMaxVelocity = maxVelocity + (enableVelocityBoost ? temporaryVelocityBoost : 0f) * (2 - GetComponent<PlayerHealth>().HpPercentage());
         if (!enableVelocityBoost || rb.linearVelocity.magnitude < currentMaxVelocity * nearMaxSpeedThreshold)
         {
             temporaryVelocityBoost *= 0.99f;

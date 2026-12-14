@@ -82,7 +82,7 @@ public class CorruptionBehaviour : MonoBehaviour
                 isPlayerInside = true;
             }
         }
-        PlayerShoot.Instance.GetComponent<PlayerCorruptionHp>().InsideCorruption = isPlayerInside;
+        PlayerShoot.Instance.GetComponent<CorruptionDamageDealer>().InsideCorruption = isPlayerInside;
     }
 
 

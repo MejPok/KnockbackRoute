@@ -15,6 +15,6 @@ MonoBehaviour:
   prefab: {fileID: 7267909012931857568, guid: 6568d16fe72732b4ca48a15e8fc3d217, type: 3}
   tags:
   - Damage
-  difficulty: 4
+  difficulty: 2
   entry: {fileID: 0}
   exit: {fileID: 0}

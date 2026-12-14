@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomContract
   steps:
   - requiredTag: Damage
-    minimumDifficulty: 4
+    minimumDifficulty: 0
     maximumDifficulty: 10
     Count: 1
     minCount: 1
     maxCount: 3
     enableRandomCount: 1
-  ExpectedDifficulty: 4
+  ExpectedDifficulty: 2

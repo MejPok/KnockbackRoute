@@ -1,3 +1,4 @@
+using Assets.Code.Player;
 using UnityEngine;
 
 public class DamageArea : MonoBehaviour
@@ -13,15 +14,18 @@ public class DamageArea : MonoBehaviour
     }
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player"))
+        if(collision.transform.parent != null)
         {
-            PlayerCorruptionHp playerCorruptionHp = collision.GetComponent<PlayerCorruptionHp>();
-            if (playerCorruptionHp != null)
+            if (collision.transform.parent.CompareTag("Player"))
             {
-                if(damageTimer >= damageInterval)
+                PlayerHealth playerCorruptionHp = collision.transform.parent.GetComponent<PlayerHealth>();
+                if (playerCorruptionHp != null)
                 {
-                    damageTimer = 0f;
-                    playerCorruptionHp.DealDamage(damageAmount);
+                    if (damageTimer >= damageInterval)
+                    {
+                        damageTimer = 0f;
+                        playerCorruptionHp.DealDamage(damageAmount);
+                    }
                 }
             }
         }

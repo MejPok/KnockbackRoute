@@ -811,122 +811,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 118131234}
   m_CullTransparentMesh: 1
---- !u!1 &140988281
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 140988283}
-  - component: {fileID: 140988282}
-  - component: {fileID: 140988284}
-  - component: {fileID: 140988285}
-  - component: {fileID: 140988286}
-  m_Layer: 0
-  m_Name: RoomGenerator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &140988282
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 140988281}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7636a1b139736d74c9e9a8844a65d9fd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomGenerator
-  roomCount: 100
-  roomsGenerated: 0
-  generatedRoomsRoot: {fileID: 0}
-  maxGenerationAttempts: 1000
-  GenerateRoomsAhead: 5
-  maxAddedRollbackSections: 10
-  addedRollbackSections: 10
-  generateOnStart: 1
-  contractNumber: 0
-  contractPhase: 0
-  StepSpawnCD: 0.01
-  corruption: {fileID: 0}
---- !u!4 &140988283
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 140988281}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.81719, y: -0.20951, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &140988284
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 140988281}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f50efd9055ea0ad43a12effd855c4421, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomDecider
-  Difficulty: 1
-  Rooms:
-  - {fileID: 11400000, guid: 921d03f39ecf84a4c97da060aa17f154, type: 2}
-  - {fileID: 11400000, guid: a493f45179a1bcb4d8dc8172724f6751, type: 2}
-  - {fileID: 11400000, guid: 9176069fadd5630459949611195bb99b, type: 2}
-  - {fileID: 11400000, guid: 39b26287062d5304389444e6df3cb83d, type: 2}
-  - {fileID: 11400000, guid: 590713f6a9567a849b8d07f9359ee676, type: 2}
-  - {fileID: 11400000, guid: 9cb65e569f3b1d649af8f0ff585f1eb9, type: 2}
-  - {fileID: 11400000, guid: 5dd1763ece8ef2a4587ea2aef5a2ba33, type: 2}
-  - {fileID: 11400000, guid: ea4680b403425e843b0ebe6024b550c2, type: 2}
-  - {fileID: 11400000, guid: 9ce7db38ee90da0458ba74f0385cbb76, type: 2}
-  createSeedOnStart: 1
-  seed: 0
-  possibleContracts:
-  - {fileID: 11400000, guid: 640fe6f804da26c4fbe431158caf737e, type: 2}
-  - {fileID: 11400000, guid: 7b7456628b593604aada7b6090140f20, type: 2}
-  - {fileID: 11400000, guid: 46e879579d397b74fa5f219e15848011, type: 2}
-  - {fileID: 11400000, guid: 3d5ba9aa0c1c9f34cbf3327c1007771b, type: 2}
-  contractFinished: 0
---- !u!114 &140988285
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 140988281}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 37662e25eb4a82d4796ed7404707de89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomPlacer
-  lastExit: {fileID: 0}
---- !u!114 &140988286
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 140988281}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e259f63bcedd194b83e81df7124870b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WinPlacer
-  winPrefab: {fileID: 5545293102129407512, guid: 09286dd1db638cd4eb54592b6001f843, type: 3}
 --- !u!1 &165250044
 GameObject:
   m_ObjectHideFlags: 0
@@ -6879,6 +6763,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2114022445}
   m_CullTransparentMesh: 1
+--- !u!1001 &6371254971512871339
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 901480050134878574, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.81719
+      objectReference: {fileID: 0}
+    - target: {fileID: 901480050134878574, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.20951
+      objectReference: {fileID: 0}
+    - target: {fileID: 901480050134878574, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 901480050134878574, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 901480050134878574, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 901480050134878574, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 901480050134878574, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 901480050134878574, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 901480050134878574, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 901480050134878574, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 994155994325781106, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      propertyPath: m_Name
+      value: RoomGenerator
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -6888,7 +6829,7 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 957694580}
   - {fileID: 188210248}
-  - {fileID: 140988283}
+  - {fileID: 6371254971512871339}
   - {fileID: 396228685}
   - {fileID: 489342804}
   - {fileID: 1947153687}
