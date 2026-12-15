@@ -19,6 +19,8 @@ public class PlayerHook : MonoBehaviour
 
     public float hookExhaustion = 1f; // Amount of stamina consumed per hook use
 
+    public bool unlimitedHook = false;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -45,7 +47,7 @@ public class PlayerHook : MonoBehaviour
             return;
         }
 
-        if (!isHooked && playerShoot != null && hookStamina >= hookExhaustion)
+        if (!isHooked && playerShoot != null && (hookStamina >= hookExhaustion || unlimitedHook ))
             TryHook();
     }
 

@@ -59,8 +59,8 @@ namespace Assets.Code.Round
 
                 var option = new RunOption
                 {
-                    Difficulty = Math.Min( random.Next(0, NumberOfCompletedRuns + 1), 4),
-                    RoomCount = random.Next((NumberOfCompletedRuns + 1) * 5, (NumberOfCompletedRuns + 1) * 15)
+                    Difficulty = Math.Min(random.Next(0, NumberOfCompletedRuns / 2 + 1), 5),
+                    RoomCount = Math.Min(random.Next((NumberOfCompletedRuns + 1) * 5, (NumberOfCompletedRuns + 1) * 10), 150)
                 };
 
                 option.AdditionalMoneyReward = option.Difficulty * option.RoomCount;

@@ -8,7 +8,6 @@ public class BulletInventory : MonoBehaviour
     public List<BulletType> bulletsEnabled = new List<BulletType>();
     public List<float> bulletCooldowns = new List<float>();
 
-
     public int NormalBulletsCount;
     public bool limitedBulletsEnabled;
 

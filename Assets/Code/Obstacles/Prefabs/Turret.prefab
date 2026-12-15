@@ -108,7 +108,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &136321350693414368
 Transform:
   m_ObjectHideFlags: 0
@@ -197,7 +197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretShoot
   bulletprefab: {fileID: 6580336095391817930, guid: 52a37d11a9022d340a47ddb11ad92efd, type: 3}
-  shootCd: 1
-  bulletSpeed: 100
+  shootCd: 0.3
+  bulletSpeed: 1000
   shootDistance: 10
   CanSeePlayer: 0

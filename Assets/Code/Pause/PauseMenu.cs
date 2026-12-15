@@ -15,10 +15,14 @@ public class PauseMenu : MonoBehaviour
 
     public void ReloadSceneWithNewSeed()
     {
-        PlayerPrefs.SetInt("seed", int.Parse(input.text));
-        PlayerPrefs.SetInt("useLoadedSeed", 1);
+        if(int.TryParse(input.text, out int newSeed))
+        {
+            PlayerPrefs.SetInt("seed", newSeed);
+            PlayerPrefs.SetInt("useLoadedSeed", 1);
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
     }
 
     void Update()

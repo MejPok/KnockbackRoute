@@ -1,5 +1,6 @@
 using Assets.Code.Player;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -54,6 +55,7 @@ public class PlayerShoot : MonoBehaviour
     public float bigBuleltHoldTime = 3f;
     float bigBulletHoldTimer;
 
+    public bool PracticingMovement;
     public bool ManualMovement;
     public float ManualMovementSpeed;
     
@@ -65,12 +67,18 @@ public class PlayerShoot : MonoBehaviour
 
         if(SceneManager.GetActiveScene().name == "HomeScene")
         {
-            ManualMovement = true;
+            ManualMovement = !PracticingMovement;
+
+            bulletInventory.limitedBulletsEnabled = false;
+            
         }
-        else
+        else if(SceneManager.GetActiveScene().name != "HomeScene")
         {
             ManualMovement = false;
+            bulletInventory.limitedBulletsEnabled = true;
+
         }
+
 
         if (ManualMovement)
         {
@@ -201,6 +209,7 @@ public class PlayerShoot : MonoBehaviour
         Destroy(bullet, bulletType.lifetime);
 
         var particle = Instantiate(bulletType.ParticleSystem, bullet.transform.position, bullet.transform.rotation);
+        Destroy(particle, bulletType.ParticleSystem.GetComponent<ParticleSystem>().main.duration);
 
         if (bulletType.enableScreenShake)
         {
