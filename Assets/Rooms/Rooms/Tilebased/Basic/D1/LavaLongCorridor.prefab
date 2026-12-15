@@ -3320,7 +3320,7 @@ MonoBehaviour:
   m_UseRendererSilhouette: 1
   m_CastsShadows: 1
   m_SelfShadows: 0
-  m_AlphaCutoff: 0.1
+  m_AlphaCutoff: 0.159
   m_ApplyToSortingLayers: 455285d700000000e76b64e3
   m_ShapePath:
   - {x: -7, y: -1, z: 0}

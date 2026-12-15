@@ -1,7 +1,9 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Linq;
+using UnityEngine;
+using static UnityEngine.LowLevelPhysics2D.PhysicsShape;
 
 public class ContractQualificator
 {
@@ -21,18 +23,31 @@ public class ContractQualificator
     {
 
         Shuffler.Shuffle(decider.possibleContracts, decider.random);
-        foreach(var contract in decider.possibleContracts)
+        List<RoomContract> orderedByChance = (List<RoomContract>)decider.possibleContracts.Where(x => Math.Abs(decider.Difficulty - x.ExpectedDifficulty) <= 2).OrderBy(x => x.SpawnChance).ToList();
+
+        for (int i = 0; i < orderedByChance.Count(); i++)
         {
-            if(Math.Abs(decider.Difficulty - contract.ExpectedDifficulty) <= 2)
+            var contract = orderedByChance[i];
+
+            float val = UnityEngine.Random.Range(0, 100);
+            float chance = contract.SpawnChance * 100;
+
+            Debug.Log($"spawn chance {chance}, random val generated {val}, diff {contract.ExpectedDifficulty}, cosntact try {i}, selected: {val < chance}" );
+
+            if(val < chance || i == orderedByChance.Count() - 1)
             {
-                chosenContract = contract;
-                contractSteps = chosenContract.steps;
-                contractDepth = 0;
-                decider.contractFinished = false;
-                chosenContract.GetAverageContractDifficulty();
-                break;
+                if (Math.Abs(decider.Difficulty - contract.ExpectedDifficulty) <= 2)
+                {
+                    chosenContract = contract;
+                    contractSteps = chosenContract.steps;
+                    contractDepth = 0;
+                    decider.contractFinished = false;
+                    chosenContract.GetAverageContractDifficulty();
+                    break;
+                }
             }
         }
+
         if(chosenContract == null)
         {
             return false;

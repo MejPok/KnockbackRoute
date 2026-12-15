@@ -4142,6 +4142,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1044451907}
   m_CullTransparentMesh: 1
+--- !u!1 &1067810435 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 994155994325781106, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+  m_PrefabInstance: {fileID: 6371254971512871339}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1067810436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067810435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38f48a8d66b2adc46887f23a3a88ac01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.CompositeShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
 --- !u!1 &1132533395
 GameObject:
   m_ObjectHideFlags: 0
@@ -6818,7 +6837,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 994155994325781106, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1067810436}
   m_SourcePrefab: {fileID: 100100000, guid: ee6865a88af32e94a955e4745f66b262, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

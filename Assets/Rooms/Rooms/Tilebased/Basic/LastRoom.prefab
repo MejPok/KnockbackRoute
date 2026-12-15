@@ -894,7 +894,7 @@ MonoBehaviour:
   m_UseRendererSilhouette: 1
   m_CastsShadows: 1
   m_SelfShadows: 0
-  m_AlphaCutoff: 0.1
+  m_AlphaCutoff: 0.128
   m_ApplyToSortingLayers: 455285d700000000e76b64e3
   m_ShapePath:
   - {x: -9, y: -18, z: 0}
@@ -921,7 +921,7 @@ MonoBehaviour:
   m_PreviousTrimEdge: 0
   m_PreviousEdgeProcessing: 1
   m_PreviousShadowCastingSource: 2
-  m_PreviousShadowShape2DSource: {fileID: 0}
+  m_PreviousShadowShape2DSource: {fileID: 4356899248819067905}
   references:
     version: 2
     RefIds:

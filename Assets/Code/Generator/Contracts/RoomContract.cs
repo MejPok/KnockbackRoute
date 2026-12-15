@@ -55,7 +55,7 @@ public class RoomContract : ScriptableObject
     public int ExpectedDifficulty;
 
     public int StepCount => steps != null ? steps.Length : 0;
-
+    public float SpawnChance = 1; // 0.9 means it has 10percent chance of skipping when chosen
     public Step GetStep(int roomIndex)
     {
         if (steps == null || steps.Length == 0) return null;

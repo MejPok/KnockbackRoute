@@ -61,39 +61,49 @@ public class MoneyCount : MonoBehaviour
     }
     public void EnteredNewRoom(int newRoomId)
     {
-        int moneyGained = (int)Scoring(timerSinceLastNewRoom);
+        int bulletsGained = (int)Scoring(timerSinceLastNewRoom);
 
-
-        MoneyGain moneyUpgrade = (MoneyGain)UpgradesManager.Instance.FindRightItem("MoneyGain");
-        if (moneyUpgrade != null)
-        {
-            Money += (int)((moneyGained / 2) * moneyUpgrade.MoneyGainIncreasePercentage);
-
-        } else
-        {
-            Money += (moneyGained / 2);
-        }
-
-        
-
-
-
+      
         BulletGain bulletUpgrade = (BulletGain)UpgradesManager.Instance.FindRightItem("BulletGain");
         if(bulletUpgrade != null)
         {
-            PlayerShoot.Instance.GetComponent<BulletInventory>().NormalBulletsCount += (int)((moneyGained / 2) * bulletUpgrade.BulletGainIncreasePercentage);
+            PlayerShoot.Instance.GetComponent<BulletInventory>().NormalBulletsCount += (int)((bulletsGained / 2) * bulletUpgrade.BulletGainIncreasePercentage);
             
         } else
         {
-            PlayerShoot.Instance.GetComponent<BulletInventory>().NormalBulletsCount += (int)(moneyGained / 2);
+            PlayerShoot.Instance.GetComponent<BulletInventory>().NormalBulletsCount += (int)(bulletsGained / 2);
         }
        
 
-        Debug.Log($"enetered room number {newRoomId} in {timerSinceLastNewRoom}s and gained {moneyGained}");
+        Debug.Log($"enetered room number {newRoomId} in {timerSinceLastNewRoom}s and gained {bulletsGained} bullets");
 
         var popup = Instantiate(Popup, transform.position, Quaternion.identity);
-        popup.GetComponent<TextPopup>().text = "+"+moneyGained;
+        popup.GetComponent<TextPopup>().text = "+"+ bulletsGained;
         timerSinceLastNewRoom = 0;
+    }
+
+    public void TransferBulletsToMoney()
+    {
+        int moneyGained = PlayerShoot.Instance.GetComponent<BulletInventory>().NormalBulletsCount;
+
+        MoneyGain moneyUpgrade = (MoneyGain)UpgradesManager.Instance.FindRightItem("MoneyGain");
+
+        int finalGain = 0;
+
+        if (moneyUpgrade != null)
+        {
+            finalGain += (int)((moneyGained / 2) * moneyUpgrade.MoneyGainIncreasePercentage);
+
+        }
+        else
+        {
+            finalGain += (moneyGained / 2);
+        }
+
+        Money += finalGain;
+
+        Debug.Log($"Transfered {moneyGained} bullets left into {finalGain} money!");
+
     }
 
     void OnTriggerEnter2D(Collider2D collision)

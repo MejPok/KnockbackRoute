@@ -12,6 +12,16 @@ public class PracticeArea : MonoBehaviour
     PlayerHook pHook;
     PlayerShoot pShoot;
 
+    private void Start()
+    {
+        if (!PlayerPrefs.HasKey("practicePB"))
+        {
+            PlayerPrefs.SetFloat("practicePB", -1);
+        }
+
+        personalBestTime = PlayerPrefs.GetFloat("practicePB");
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.transform.CompareTag("Player"))
@@ -68,6 +78,7 @@ public class PracticeArea : MonoBehaviour
         if(speedrunTime < personalBestTime || personalBestTime == -1)
         {
             personalBestTime = speedrunTime;
+            PlayerPrefs.SetFloat("personalPB", personalBestTime);
         }
     }
 

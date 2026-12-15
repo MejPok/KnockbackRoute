@@ -21,3 +21,4 @@ MonoBehaviour:
     maxCount: 3
     enableRandomCount: 1
   ExpectedDifficulty: 2
+  SpawnChance: 0.14
