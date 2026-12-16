@@ -1,4 +1,3 @@
-using JetBrains.Annotations;
 using UnityEngine;
 
 public class TurretShoot : MonoBehaviour
@@ -21,10 +20,30 @@ public class TurretShoot : MonoBehaviour
         RotateTurret();
 
         Vector2 direction = (player.position - transform.position).normalized;
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, shootDistance);
 
-        CanSeePlayer = hit.collider != null &&
-                       hit.collider.GetComponentInParent<PlayerShoot>() != null;
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.useTriggers = false;
+
+        RaycastHit2D[] hits = new RaycastHit2D[10];
+
+        int hitCount = Physics2D.Raycast(
+            transform.position,
+            direction,
+            filter,
+            hits,
+            shootDistance
+        );
+
+        CanSeePlayer = false;
+
+        for (int i = 0; i < hitCount; i++)
+        {
+            if (hits[i].collider.GetComponentInParent<PlayerShoot>() != null)
+            {
+                CanSeePlayer = true;
+                break;
+            }
+        }
 
         Debug.DrawRay(
             transform.position,
@@ -34,7 +53,7 @@ public class TurretShoot : MonoBehaviour
 
 
         cdTimer += Time.deltaTime;
-        if(cdTimer >= shootCd && CanSeePlayer)
+        if (cdTimer >= shootCd && CanSeePlayer)
         {
             ShootBullet();
             cdTimer = 0;

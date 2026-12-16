@@ -83,6 +83,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ea4680b403425e843b0ebe6024b550c2, type: 2}
   - {fileID: 11400000, guid: 9ce7db38ee90da0458ba74f0385cbb76, type: 2}
   - {fileID: 11400000, guid: b3ffbd400a2270d4b8a7122611beaf6a, type: 2}
+  - {fileID: 11400000, guid: 7a96680683e41724e831254e84c7258d, type: 2}
+  - {fileID: 11400000, guid: d052464b05573384bb191c3d42e907b2, type: 2}
+  - {fileID: 11400000, guid: 46f6e922ede27ea41b220feb434920de, type: 2}
   createSeedOnStart: 1
   seed: 0
   possibleContracts:
@@ -90,6 +93,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7b7456628b593604aada7b6090140f20, type: 2}
   - {fileID: 11400000, guid: 46e879579d397b74fa5f219e15848011, type: 2}
   - {fileID: 11400000, guid: 3d5ba9aa0c1c9f34cbf3327c1007771b, type: 2}
+  - {fileID: 11400000, guid: a3b73b79287d5364d98ecdc5e8565740, type: 2}
+  - {fileID: 11400000, guid: 3a976c9a9520d4f44893665801bbe48e, type: 2}
   contractFinished: 0
 --- !u!114 &487142102206068323
 MonoBehaviour:

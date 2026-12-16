@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: BreakableTight
   m_EditorClassIdentifier: Assembly-CSharp::RoomDefinition
   prefab: {fileID: 192898687516472207, guid: 4e15f28a7b65c444eba225a2a0c89734, type: 3}
-  tags: []
-  difficulty: 4
+  tags:
+  - Obstacle
+  difficulty: 3
   entry: {fileID: 0}
   exit: {fileID: 0}
