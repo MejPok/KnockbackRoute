@@ -441,7 +441,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
+  m_LinearDamping: 0.1
   m_AngularDamping: 0.05
   m_GravityScale: 0
   m_Material: {fileID: 0}
@@ -475,8 +475,10 @@ MonoBehaviour:
   aimDirection: {x: 0, y: 0}
   temporaryVelocityBoost: 0
   bigBuleltHoldTime: 1
+  PracticingMovement: 0
   ManualMovement: 1
-  ManualMovementSpeed: 8
+  usualMovementDamping: 0.1
+  manualMovementDamping: 2.5
 --- !u!114 &6290287111167712367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -495,8 +497,11 @@ MonoBehaviour:
   bulletsEnabled:
   - {fileID: 11400000, guid: c4dd787c69caf2246a564377a4cc0835, type: 2}
   bulletCooldowns: []
-  NormalBulletsCount: 40
   limitedBulletsEnabled: 1
+  ReloadSpeed: 1
+  NormalBulletsCount: 40
+  MaxNormalBulletsCountInMagazine: 12
+  NormalBulletsCountInMagazine: 12
 --- !u!114 &8999419937818296350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -509,9 +514,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb6c8a33f92cc314e867e9b02b0741d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Code.Player.PlayerHealth
-  Hp: 0
-  maxHp: 0
-  regenCooldown: 0
+  Hp: 100
+  maxHp: 100
+  regenCooldown: 1
   canvasLowHpEffect: {fileID: 0}
 --- !u!114 &7491337611429406423
 MonoBehaviour:
@@ -547,6 +552,7 @@ MonoBehaviour:
   maxHookStamina: 4
   isHooked: 0
   hookExhaustion: 1
+  unlimitedHook: 0
   regenerationRate: 0.5
 --- !u!120 &1557610410220454224
 LineRenderer:
@@ -810,7 +816,7 @@ MonoBehaviour:
   m_UseNormalMap: 0
   m_ShadowsEnabled: 1
   m_ShadowIntensity: 0.84
-  m_ShadowSoftness: 0.3
+  m_ShadowSoftness: 0.494
   m_ShadowSoftnessFalloffIntensity: 0.5
   m_ShadowVolumeIntensityEnabled: 1
   m_ShadowVolumeIntensity: 0.701

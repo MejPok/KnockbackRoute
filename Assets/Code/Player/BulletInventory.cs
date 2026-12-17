@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,22 +6,62 @@ public class BulletInventory : MonoBehaviour
     public List<BulletType> allBulletsType = new List<BulletType>();
     public List<BulletType> bulletsEnabled = new List<BulletType>();
     public List<float> bulletCooldowns = new List<float>();
+    public bool limitedBulletsEnabled;
+
+    [Header("Magazine")]
 
     public int NormalBulletsCount;
-    public bool limitedBulletsEnabled;
+    public int MaxNormalBulletsCountInMagazine;
+    public int NormalBulletsCountInMagazine;
+
+    [Header("Reloading")]
+    public bool Reloading;
+    public float ReloadSpeed;
+    float reloadTimer;
 
     void Update()
     {
-        if(bulletsEnabled.Count > bulletCooldowns.Count)
+        if (bulletsEnabled.Count > bulletCooldowns.Count)
         {
             bulletCooldowns.Add(0f);
         }
 
-        for(int i = 0; i < bulletCooldowns.Count; i++)
+        for (int i = 0; i < bulletCooldowns.Count; i++)
         {
             if (bulletCooldowns[i] > 0f)
             {
                 bulletCooldowns[i] -= Time.deltaTime;
+            }
+        }
+
+        if (NormalBulletsCountInMagazine == 0)
+        {
+            Reloading = true;
+        }
+        else if (NormalBulletsCountInMagazine == MaxNormalBulletsCountInMagazine)
+        {
+            Reloading = false;
+        }
+
+        if (Reloading)
+        {
+            reloadTimer += Time.deltaTime;
+            if (reloadTimer >= ReloadSpeed)
+            {
+                reloadTimer = 0;
+                Reloading = false;
+
+                if (FillMagazineWithNormalBullets())
+                {
+                    Debug.Log("Reloaded normally");
+
+                }
+                else
+                {
+                    Debug.LogWarning("Not enough bullets for a reload");
+
+                }
+
             }
         }
     }
@@ -56,9 +95,39 @@ public class BulletInventory : MonoBehaviour
         return false;
     }
 
+    public bool EnoughNormalBulletsInMagazine(int requiredBullets)
+    {
+        if (!limitedBulletsEnabled || NormalBulletsCountInMagazine >= requiredBullets)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool FillMagazineWithNormalBullets()
+    {
+        if (NormalBulletsCount > 0)
+        {
+
+            int perviousBulletsInMagazine = NormalBulletsCountInMagazine;
+
+            NormalBulletsCountInMagazine = Mathf.Min( perviousBulletsInMagazine + NormalBulletsCount, MaxNormalBulletsCountInMagazine);
+
+            NormalBulletsCount -= NormalBulletsCountInMagazine - perviousBulletsInMagazine;
+
+            return true;
+
+        }
+        else
+        {
+            return false;
+        }
+    }
+
     public bool EnableNewBulletType(string bulletType)
     {
-        foreach(BulletType bullet in allBulletsType)
+        foreach (BulletType bullet in allBulletsType)
         {
             if (bullet.bulletName == bulletType)
             {
@@ -79,9 +148,9 @@ public class BulletInventory : MonoBehaviour
                         bulletsEnabled.Add(allBulletsType[i]);
                         bulletFound = true;
                     }
-                    
+
                 }
-                
+
                 return bulletFound;
             }
         }

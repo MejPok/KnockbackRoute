@@ -57,7 +57,6 @@ public class PlayerShoot : MonoBehaviour
 
     public bool PracticingMovement;
     public bool ManualMovement;
-    public float ManualMovementSpeed;
     
     void Update()
     {
@@ -68,7 +67,6 @@ public class PlayerShoot : MonoBehaviour
         if(SceneManager.GetActiveScene().name == "HomeScene")
         {
             ManualMovement = !PracticingMovement;
-
             bulletInventory.limitedBulletsEnabled = false;
             
         }
@@ -80,18 +78,11 @@ public class PlayerShoot : MonoBehaviour
         }
 
 
-        if (ManualMovement)
-        {
-            ManualMovementInput();
-            return;
-        }
-
         foreach (var bulletType in bulletInventory.bulletsEnabled)
         {
-        
-            if (bulletType.bulletName == "Big Bullet")
+            if (bulletType.bulletName == "Big Bullet") //charging mechanism
             {
-                if (Keyboard.current[bulletType.shootKey].isPressed)
+                if (Keyboard.current[bulletType.shootKey].isPressed) 
                 {
                     bigBulletHoldTimer += Time.deltaTime;
                     GetComponentInChildren<ChargeRing>().SetCharge(bigBulletHoldTimer / bigBuleltHoldTime);
@@ -100,8 +91,10 @@ public class PlayerShoot : MonoBehaviour
                         bigBulletHoldTimer = 0;
                         GetComponentInChildren<ChargeRing>().SetCharge(bigBulletHoldTimer / bigBuleltHoldTime);
 
-                        Shoot(bulletType);
-
+                        if (ConsumeBullets(bulletType))
+                        {
+                            Shoot(bulletType);
+                        }
 
                     }
 
@@ -114,50 +107,49 @@ public class PlayerShoot : MonoBehaviour
 
                 }
 
-
-
-
                 continue;
             }
 
+
+
             if (Keyboard.current != null && Keyboard.current[bulletType.shootKey].wasPressedThisFrame && !bulletInventory.IsBulletOnCooldown(bulletType))
             {
-                Shoot(bulletType);
-                GetComponent<Animator>().SetTrigger("Shoot");
+                if (ConsumeBullets(bulletType))
+                {
+                    Shoot(bulletType);
+                    GetComponent<Animator>().SetTrigger("Shoot");
+                }
             }
         }
 
-
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            TryReloading();
+        }
     }
 
-    Vector2 moveVector;
-    void ManualMovementInput()
+    public void TryReloading()
     {
-        int up = 0;
-        int side = 0;
-
-        if (Keyboard.current.wKey.isPressed)
-        {
-            up++;
-        }
-        if (Keyboard.current.dKey.isPressed)
-        {
-            side++;
-        }
-        if (Keyboard.current.sKey.isPressed)
-        {
-            up--;
-        }
-        if (Keyboard.current.aKey.isPressed)
-        {
-            side--;
-        }
-
-        moveVector = new Vector2(side, up).normalized;
-
+        bulletInventory.Reloading = true;
     }
 
+    public bool ConsumeBullets(BulletType bulletType)
+    {
+        if (!bulletInventory.limitedBulletsEnabled)
+        {
+            return true;
+        }
 
+        if (!bulletInventory.EnoughNormalBulletsInMagazine(bulletType.numberOfBulletsRequested) || bulletInventory.Reloading)
+        {
+            return false;
+        }
+
+        bulletInventory.NormalBulletsCountInMagazine -= bulletType.numberOfBulletsRequested;
+        bulletInventory.RenewCooldown(bulletType);
+
+        return true;
+    }
 
     void RotatePlayer()
     {
@@ -183,14 +175,6 @@ public class PlayerShoot : MonoBehaviour
         {
             return;
         }
-
-        if (!bulletInventory.EnoughNormalBullets(bulletType.numberOfBulletsRequested))
-        {
-            return;
-        }
-
-        bulletInventory.NormalBulletsCount -= bulletType.numberOfBulletsRequested;
-        bulletInventory.RenewCooldown(bulletType);
 
         Vector3 spawnPosition = transform.position + (Vector3)(aimDirection * bulletSpawnDistance);
         GameObject bullet = Instantiate(bulletType.bulletPrefab, spawnPosition, transform.rotation);
@@ -243,7 +227,6 @@ public class PlayerShoot : MonoBehaviour
         }
 
         lastVelocity = rb.linearVelocity;
-
     }
 
     void CreateScreenShake(BulletType bulletType)
@@ -253,12 +236,17 @@ public class PlayerShoot : MonoBehaviour
             GetComponent<CinemachineImpulseSource>().GenerateImpulse(bulletType.shakeStrength);
         }
     }
+    public float usualMovementDamping = 0.1f;
+    public float manualMovementDamping = 2.5f;
 
     private void FixedUpdate()
     {
         if (ManualMovement)
         {
-            rb.linearVelocity = moveVector * ManualMovementSpeed;
+            rb.linearDamping = manualMovementDamping;
+        } else
+        {
+            rb.linearDamping = usualMovementDamping;
         }
     }
 
