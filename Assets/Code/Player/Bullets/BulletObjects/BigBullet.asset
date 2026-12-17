@@ -18,7 +18,7 @@ MonoBehaviour:
   ParticleSystem: {fileID: 167134247696922086, guid: c5e809f46b9df8a45bd986a051f3b494, type: 3}
   CD: 3
   RecoilImpulse: 19
-  velocityBoostPerShot: 7
+  velocityBoostPerShot: 12
   bulletSpeed: 20
   numberOfBulletsRequested: 10
   sizeMultiplier: 1.7

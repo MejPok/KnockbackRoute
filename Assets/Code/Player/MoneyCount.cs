@@ -26,6 +26,7 @@ public class MoneyCount : MonoBehaviour
 
         if(generator != null)
         {
+
             root = generator.GetChild(0);
 
         }
@@ -61,24 +62,10 @@ public class MoneyCount : MonoBehaviour
     }
     public void EnteredNewRoom(int newRoomId)
     {
-        int bulletsGained = (int)Scoring(timerSinceLastNewRoom);
-
-      
-        BulletGain bulletUpgrade = (BulletGain)UpgradesManager.Instance.FindRightItem("BulletGain");
-        if(bulletUpgrade != null)
-        {
-            PlayerShoot.Instance.GetComponent<BulletInventory>().NormalBulletsCount += (int)((bulletsGained / 2) * bulletUpgrade.BulletGainIncreasePercentage);
-            
-        } else
-        {
-            PlayerShoot.Instance.GetComponent<BulletInventory>().NormalBulletsCount += (int)(bulletsGained / 2);
-        }
        
 
-        Debug.Log($"enetered room number {newRoomId} in {timerSinceLastNewRoom}s and gained {bulletsGained} bullets");
+        Debug.Log($"enetered room number {newRoomId} in {timerSinceLastNewRoom}s");
 
-        var popup = Instantiate(Popup, transform.position, Quaternion.identity);
-        popup.GetComponent<TextPopup>().text = "+"+ bulletsGained;
         timerSinceLastNewRoom = 0;
     }
 

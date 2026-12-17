@@ -179,4 +179,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 631d3385174ab72458505d2d38681341, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletCrate
-  bulletAmount: 5
+  bulletAmount: 12

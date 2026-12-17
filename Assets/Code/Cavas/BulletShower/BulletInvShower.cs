@@ -1,8 +1,10 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BulletInvShower : MonoBehaviour
 {
+    public TextMeshProUGUI bulletCountText;
     BulletInventory bulletInv;
     private void Start()
     {
@@ -23,6 +25,8 @@ public class BulletInvShower : MonoBehaviour
 
         for (int i = 0; i < icons.Length; i++)
             icons[i].color = i < bulletInv.NormalBulletsCountInMagazine ? loadedColor : emptyColor;
+
+        bulletCountText.text = "" + bulletInv.NormalBulletsCount;
     }
 
     private void CreateIcons()

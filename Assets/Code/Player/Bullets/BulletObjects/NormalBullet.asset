@@ -18,11 +18,11 @@ MonoBehaviour:
   ParticleSystem: {fileID: 167134247696922086, guid: c5e809f46b9df8a45bd986a051f3b494, type: 3}
   CD: 0
   RecoilImpulse: 8
-  velocityBoostPerShot: 0.5
+  velocityBoostPerShot: 1
   bulletSpeed: 14
   numberOfBulletsRequested: 1
   sizeMultiplier: 1
-  lifetime: 4
+  lifetime: 10
   enableScreenShake: 1
   shakeDuration: 0.05
   shakeStrength: 0.03

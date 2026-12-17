@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 9136542467835088185}
   - component: {fileID: 487142102206068323}
   - component: {fileID: 1688814730648095453}
+  - component: {fileID: 5415896449344100469}
   m_Layer: 0
   m_Name: RoomGenerator
   m_TagString: Untagged
@@ -122,3 +123,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WinPlacer
   winPrefab: {fileID: 5545293102129407512, guid: 09286dd1db638cd4eb54592b6001f843, type: 3}
+--- !u!114 &5415896449344100469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994155994325781106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62499c1531b47bd45bdeb62de3d27334, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletSpawner
+  crateSpawnChance: 0.4
+  bulletCrate: {fileID: 4395418403704124345, guid: bd4523ff49380c84faaaff8c45357c0a, type: 3}

@@ -43,7 +43,16 @@ public class PlayerShoot : MonoBehaviour
         GetComponent<CorruptionDamageDealer>().InsideCorruption = false;
         GetComponent<PlayerHealth>().Hp = GetComponent<PlayerHealth>().maxHp;
         bulletInventory = GetComponent<BulletInventory>();
-        bulletInventory.NormalBulletsCount = 50;
+
+        if(arg0.name == "Main Screem")
+        {
+            bulletInventory.NormalBulletsCount = 50;
+        }
+
+        if(bulletInventory.NormalBulletsCount < 20)
+        {
+            bulletInventory.NormalBulletsCount = 20;
+        }
     }
 
     void Start()

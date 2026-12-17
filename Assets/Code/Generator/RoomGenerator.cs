@@ -134,7 +134,7 @@ public class RoomGenerator : MonoBehaviour
             roomsGenerated - startingRoomCount, startingContractNumber, startingContractPhase));
 
         return true;
- 
+
 
     }
 
@@ -235,7 +235,7 @@ public class RoomGenerator : MonoBehaviour
             timer = 0;
             bool success = GenerateNextSection(); //kazdy step generuje dalsi sekci
 
-            if (success) 
+            if (success)
             {
                 successfulRollbacks++; //kdyz se sekce dobre vygeneruje tak gut
             }
@@ -246,11 +246,12 @@ public class RoomGenerator : MonoBehaviour
 
             if (failedRollback >= 5) //jestli se nepodarilo vygenerovat vice jak desetkrat, tak zvysit kolik sekci se vraci pri nepodareni
             {
-                addedRollbackSections = Mathf.Min(addedRollbackSections + 1, maxAddedRollbackSections); 
+                addedRollbackSections = Mathf.Min(addedRollbackSections + 1, maxAddedRollbackSections);
                 failedRollback = 0;
-            };
+            }
+            ;
 
-            if(successfulRollbacks > rollbackSections)
+            if (successfulRollbacks > rollbackSections)
             {
                 addedRollbackSections = Mathf.Max(0, addedRollbackSections - 1);
                 failedRollback = 0;
@@ -263,12 +264,14 @@ public class RoomGenerator : MonoBehaviour
             reachedRoomCount = true;
             GenerateLastRoom();
             GetComponent<WinPlacer>().PlaceWinObject(placer.lastExit.transform);
+            GetComponent<BulletSpawner>().SpawnCratesOnMap(generatedRoomsRoot);
             corruption.gameObject.SetActive(true);
 
-            
+
             mapLoadUI.SetActive(false);
 
-        } else if (assignedIds == false && reachedRoomCount)
+        }
+        else if (assignedIds == false && reachedRoomCount)
         {
             assignedIds = true;
             SignalIdGiver.StartAssigning();
