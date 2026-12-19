@@ -31,8 +31,12 @@ public class BulletInventory : MonoBehaviour
     public float ReloadSpeed;
     float reloadTimer;
 
+    ReloadCircle reloadCircle;
+
     void Update()
     {
+
+
         if (bulletsEnabled.Count > bulletCooldowns.Count)
         {
             bulletCooldowns.Add(0f);
@@ -59,6 +63,8 @@ public class BulletInventory : MonoBehaviour
         {
             reloadTimer += Time.deltaTime;
             var item = (ReloadSpeed)UpgradesManager.Instance.FindRightItem("ReloadSpeed");
+
+            reloadCircle.SetProgress(reloadTimer / ReloadSpeed - item.ReloadSpeedDecrease);
             if (reloadTimer >= ReloadSpeed - item.ReloadSpeedDecrease)
             {
                 reloadTimer = 0;
@@ -76,6 +82,10 @@ public class BulletInventory : MonoBehaviour
                 }
 
             }
+        } else
+        {
+            reloadCircle.SetProgress(0);
+
         }
     }
 
@@ -168,5 +178,11 @@ public class BulletInventory : MonoBehaviour
             }
         }
         return false;
+    }
+
+    private void Start()
+    {
+        reloadCircle = (ReloadCircle)FindAnyObjectByType(typeof(ReloadCircle));
+
     }
 }
