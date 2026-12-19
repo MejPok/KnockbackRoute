@@ -20,11 +20,29 @@ public class RespawnScreen : MonoBehaviour
         Time.timeScale = 0;
         respawnScreen.SetActive(true);
 
-        seedText.text = "Failed Seed: " + RoomGenerator.Instance.gameObject.GetComponent<RoomDecider>().CurrentSeed;
+        seedText.text = "Failed on Seed: " + RoomGenerator.Instance.gameObject.GetComponent<RoomDecider>().CurrentSeed;
     }
 
     public void Respawn()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        DestroyPersistentObjects();
+        Debug.Log("destroying perm objects");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
+    }
+
+    public void DestroyPersistentObjects()
+    {
+        GameObject temp = new GameObject("Temp");
+        DontDestroyOnLoad(temp);
+
+        Scene scene = temp.scene;
+
+        foreach (GameObject obj in scene.GetRootGameObjects())
+        {
+            if (obj != temp)
+                Destroy(obj);
+        }
+
+        Destroy(temp);
     }
 }

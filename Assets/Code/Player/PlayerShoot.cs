@@ -59,6 +59,8 @@ public class PlayerShoot : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);
         rb = GetComponent<Rigidbody2D>();
+        bulletInventory = GetComponent<BulletInventory>();
+
     }
 
     public float bigBuleltHoldTime = 3f;

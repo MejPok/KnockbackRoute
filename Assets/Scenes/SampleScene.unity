@@ -3168,9 +3168,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 957694585}
-        m_TargetAssemblyTypeName: WinScreenControl, Assembly-CSharp
-        m_MethodName: ReloadScene
+      - m_Target: {fileID: 957694584}
+        m_TargetAssemblyTypeName: RespawnScreen, Assembly-CSharp
+        m_MethodName: Respawn
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
