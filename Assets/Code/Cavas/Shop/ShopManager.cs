@@ -1,3 +1,4 @@
+using Assets.Code.Cavas.Shop;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
@@ -6,9 +7,8 @@ public class ShopManager : MonoBehaviour
 {
     public GameObject shopImageShow;
     public Transform[] ShopPositions;
-    public ShopItem[] ShopItems;
     void Start() {
-        List<ShopItem> shopItems = new List<ShopItem>(ShopItems);
+        List<ShopItem> shopItems = new List<ShopItem>(UpgradesManager.Instance.everyRunShopItem);
 
         foreach (Transform pos in ShopPositions)
         {

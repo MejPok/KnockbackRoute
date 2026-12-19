@@ -40,7 +40,7 @@ public class ButtonDoor : MonoBehaviour
     {
         
         var target = (open) ? OpenPosition.position : ClosedPosition.position;
-        var upgrade = (DoorOpenSpeed)UpgradesManager.Instance.FindRightItem("DoorOpenSpeed");
+        var upgrade = (DoorOpenSpeed)UpgradesManager.Instance.FindRightItem("Door Open Speed");
 
         Body.position = Vector3.MoveTowards(
                 Body.position,

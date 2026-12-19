@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70f93425b692ac54ca8cb4bb3c1f9fab, type: 3}
+  m_Name: BulletCapacity
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Code.Cavas.Shop.ShopObjects.BulletCapacity
+  itemName: BulletCapacity
+  itemSprite: {fileID: 0}
+  itemDescription: Increases the number of bullets in your magazine
+  originalPrice: 150
+  BulletType: {fileID: 0}
+  DontShowThisProductAnymore: 0
+  itemLevel: 0
+  maxItemLevel: 9
+  increasePricePerLevel: 100
+  AdditionalBulletsPerLevel: 2
+  AdditionalBullets: 0

@@ -12,6 +12,8 @@ namespace Assets.Code.Cavas.Shop
 
         public List<ShopItem> everyShopItem;
 
+        public List<ShopItem> everyRunShopItem;
+
         private void Awake()
         {
             if(Instance == null)
@@ -22,11 +24,21 @@ namespace Assets.Code.Cavas.Shop
             {
                 Destroy(gameObject);
             }
+
+            foreach(var item in everyShopItem)
+            {
+                everyRunShopItem.Add(Instantiate(item));
+            }
         }
 
         public ShopItem FindRightItem(string itemName)
         {
-            return everyShopItem.FirstOrDefault(item => item.name == itemName);
+            var item = everyRunShopItem.FirstOrDefault(item => item.itemName == itemName);
+            if(item == null)
+            {
+                Debug.LogError($"Cannot find upgrad ewith the name {itemName}");
+            }
+            return item;
         }
     }
 }

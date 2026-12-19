@@ -20,6 +20,6 @@ MonoBehaviour:
   DontShowThisProductAnymore: 0
   itemLevel: 0
   maxItemLevel: 10
-  increasePricePerLevel: 200
+  increasePricePerLevel: 150
   MoneyGainIncreasePercentage: 1
   IncreasePercentagePerlevel: 0.2

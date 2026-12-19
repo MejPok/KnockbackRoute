@@ -1,3 +1,5 @@
+using Assets.Code.Cavas.Shop;
+using Assets.Code.Cavas.Shop.ShopObjects;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,7 +13,17 @@ public class BulletInventory : MonoBehaviour
     [Header("Magazine")]
 
     public int NormalBulletsCount;
-    public int MaxNormalBulletsCountInMagazine;
+    public int OriginalMaxMagazineSize;
+    public int MaxNormalBulletsCountInMagazine
+    {
+        get
+        {
+            var item = (BulletCapacity)UpgradesManager.Instance.FindRightItem("BulletCapacity");
+
+            return OriginalMaxMagazineSize + item.AdditionalBullets;
+        } 
+    }
+
     public int NormalBulletsCountInMagazine;
 
     [Header("Reloading")]
@@ -46,7 +58,8 @@ public class BulletInventory : MonoBehaviour
         if (Reloading)
         {
             reloadTimer += Time.deltaTime;
-            if (reloadTimer >= ReloadSpeed)
+            var item = (ReloadSpeed)UpgradesManager.Instance.FindRightItem("ReloadSpeed");
+            if (reloadTimer >= ReloadSpeed - item.ReloadSpeedDecrease)
             {
                 reloadTimer = 0;
                 Reloading = false;
@@ -112,7 +125,7 @@ public class BulletInventory : MonoBehaviour
 
             int perviousBulletsInMagazine = NormalBulletsCountInMagazine;
 
-            NormalBulletsCountInMagazine = Mathf.Min( perviousBulletsInMagazine + NormalBulletsCount, MaxNormalBulletsCountInMagazine);
+            NormalBulletsCountInMagazine = Mathf.Min(perviousBulletsInMagazine + NormalBulletsCount, MaxNormalBulletsCountInMagazine);
 
             NormalBulletsCount -= NormalBulletsCountInMagazine - perviousBulletsInMagazine;
 
