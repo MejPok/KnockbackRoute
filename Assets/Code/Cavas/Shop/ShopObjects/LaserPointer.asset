@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a40d468ad391d048ab011ea870fd104, type: 3}
+  m_Name: LaserPointer
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Code.Cavas.Shop.ShopObjects.LaserPointer
+  itemName: LaserPointer
+  itemSprite: {fileID: 8274444552563963842, guid: a7bac932b88abc345be6cbca639b33a1, type: 3}
+  itemDescription: Makes the shooting line more visible
+  originalPrice: 50
+  BulletType: {fileID: 0}
+  DontShowThisProductAnymore: 0
+  itemLevel: 0
+  maxItemLevel: 1
+  increasePricePerLevel: 0

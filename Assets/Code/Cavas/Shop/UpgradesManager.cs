@@ -12,9 +12,16 @@ namespace Assets.Code.Cavas.Shop
 
         public List<ShopItem> everyShopItem;
 
-        private void Start()
+        private void Awake()
         {
-            Instance = this;
+            if(Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(this.gameObject);
+            } else
+            {
+                Destroy(gameObject);
+            }
         }
 
         public ShopItem FindRightItem(string itemName)

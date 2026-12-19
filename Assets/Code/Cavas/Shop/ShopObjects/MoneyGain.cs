@@ -7,9 +7,13 @@ public class MoneyGain : ShopItem
     public float IncreasePercentagePerlevel = 0.1f;
     public override void BoughtItem()
     {
-        itemLevel++;
         MoneyGainIncreasePercentage = 1 + itemLevel * IncreasePercentagePerlevel;
         base.BoughtItem();
 
+    }
+
+    public int MoneyAfterUpgrade(int moneyBefore)
+    {
+        return (int)(moneyBefore * MoneyGainIncreasePercentage);
     }
 }

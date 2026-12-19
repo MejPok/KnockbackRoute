@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MoneyGain
   itemName: MoneyGain
   itemSprite: {fileID: -6989871009390789807, guid: 7daa1bb1c04af654aa07900c5c415d92, type: 3}
-  itemDescription: Increase money gain per room by 10%.
+  itemDescription: Increase money gain when selling bullets by 20%.
   originalPrice: 150
   BulletType: {fileID: 0}
   DontShowThisProductAnymore: 0
   itemLevel: 0
   maxItemLevel: 10
   increasePricePerLevel: 200
-  MoneyGainIncreasePercentage: 1.1
-  IncreasePercentagePerlevel: 0.1
+  MoneyGainIncreasePercentage: 1
+  IncreasePercentagePerlevel: 0.2

@@ -8,7 +8,6 @@ public class DoorOpenSpeed : ShopItem
 
     public override void BoughtItem()
     {
-        itemLevel++;
         BaseSpeed = 1 +  itemLevel*IncreasePercentagePerlevel;
         base.BoughtItem();
     }

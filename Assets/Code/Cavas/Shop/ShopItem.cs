@@ -23,6 +23,7 @@ public class ShopItem : ScriptableObject
     public virtual void BoughtItem()
     {
         Debug.Log($"Used {itemName}");
+        itemLevel++;
 
         if(itemLevel >= maxItemLevel)
         {
