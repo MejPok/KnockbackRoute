@@ -6,8 +6,8 @@ public class SmallerBigBulletCooldown  : ShopItem
     public float cooldownReductionPerLevel;
     public override void BoughtItem()
     {
-        PlayerShoot.Instance.GetComponent<UpgradesPlayerAction>().SmallerBigBulletCooldown(this);
         base.BoughtItem();
+        PlayerShoot.Instance.GetComponent<UpgradesPlayerAction>().SmallerBigBulletCooldown(this);
         
     }
 }

@@ -28,6 +28,21 @@ namespace Assets.Code.Player
                 return;
             }
 
+            if (attackingFlash)
+            {
+                transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(255, 0, 0);
+                flashTimer += Time.deltaTime;
+                if(flashTimer >= flashingTime)
+                {
+                    flashTimer = 0;
+                    attackingFlash = false;
+                }
+            } else
+            {
+                transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(255, 255, 255);
+
+            }
+
             if (Hp != maxHp && !corruptionDamage.InsideCorruption)
             {
                 healTimer += Time.deltaTime;
@@ -60,8 +75,18 @@ namespace Assets.Code.Player
 
         }
 
+        bool attackingFlash = false;
+        public float flashingTime;
+        float flashTimer;
         public void DealDamage(int damage)
         {
+
+
+            if(damage != 0)
+            {
+                attackingFlash = true;
+                flashTimer = 0;
+            }
             Hp -= damage;
 
             if (Hp <= 0)

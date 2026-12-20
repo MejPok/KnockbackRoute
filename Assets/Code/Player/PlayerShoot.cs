@@ -13,6 +13,7 @@ public class PlayerShoot : MonoBehaviour
     public static PlayerShoot Instance;
     float bigBulletSize = 2f;
 
+    public float linearDamping = 0.1f;
     [SerializeField] float bulletSpawnDistance = 0.6f;
     [SerializeField] public float maxVelocity = 4f;
 
@@ -23,13 +24,14 @@ public class PlayerShoot : MonoBehaviour
     BulletInventory bulletInventory;
     Rigidbody2D rb;
     public Vector2 aimDirection;
-    [SerializeField] float temporaryVelocityBoost;
+    [SerializeField] public float temporaryVelocityBoost;
 
     void Awake()
     {
-        if (Instance != null)
+        if(Instance != null)
         {
-            Destroy(gameObject);
+            Debug.Log("Player shoot isntance is empty");
+            Destroy(this.gameObject);
             return;
         }
         Instance = this;
@@ -39,6 +41,7 @@ public class PlayerShoot : MonoBehaviour
 
     private void SceneManager_activeSceneChanged(Scene arg0, Scene arg1)
     {
+        Debug.Log("set pos");
         transform.position = new Vector2(0, 1);
         GetComponent<CorruptionDamageDealer>().InsideCorruption = false;
         GetComponent<PlayerHealth>().Hp = GetComponent<PlayerHealth>().maxHp;
@@ -71,6 +74,7 @@ public class PlayerShoot : MonoBehaviour
     
     void Update()
     {
+        Debug.Log("Player is alive");
         RotatePlayer();
 
         SpeedControl();
@@ -136,6 +140,16 @@ public class PlayerShoot : MonoBehaviour
         if (Keyboard.current.rKey.wasPressedThisFrame)
         {
             TryReloading();
+        }
+
+        rb.linearDamping = linearDamping;
+        if(linearDamping > 0.1)
+        {
+            linearDamping -= Time.deltaTime * 2;
+            if(linearDamping <= 0.1)
+            {
+                linearDamping = 0.1f;
+            }
         }
     }
 
@@ -257,10 +271,19 @@ public class PlayerShoot : MonoBehaviour
             rb.linearDamping = manualMovementDamping;
         } else
         {
-            rb.linearDamping = usualMovementDamping;
+            rb.linearDamping = linearDamping;
         }
     }
 
+    private void OnDestroy()
+    {
+        SceneManager.activeSceneChanged -= SceneManager_activeSceneChanged;
 
+        if (Instance == this)
+        {
+            Instance = null;
+
+        }
+    }
 
 }

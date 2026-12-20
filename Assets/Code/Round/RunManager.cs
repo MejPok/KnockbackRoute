@@ -47,7 +47,7 @@ namespace Assets.Code.Round
                 NumberOfCompletedRuns += 1;
                 PlayerShoot.Instance.GetComponent<MoneyCount>().Money += runOptions[ChosenOption].AdditionalMoneyReward;
             }
-            PlayerShoot.Instance.GetComponent<MoneyCount>().TransferBulletsToMoney();
+            PlayerShoot.Instance.transform.position = new Vector3(0, 0, 0);
             CreateNewOptions();
         }
         public void CreateNewOptions()

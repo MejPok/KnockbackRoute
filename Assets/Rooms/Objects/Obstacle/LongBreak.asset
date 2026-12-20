@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomDefinition
   prefab: {fileID: 7267909012931857568, guid: 116aaef320743ae4aa1543b092a1b08b, type: 3}
   tags: []
-  difficulty: 4
+  difficulty: 5
   entry: {fileID: 0}
   exit: {fileID: 0}

@@ -13,11 +13,11 @@ public class MainScreen : MonoBehaviour
     }
     public void MoveToTutorialScene()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 3);
     }
     public void ShowTutorialDialog()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex+3);
+        tutorialDialog.SetActive(true);
     }
 
     public void Credits()

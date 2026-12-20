@@ -9,7 +9,7 @@ public class BulletGain : ShopItem
 
     public override void BoughtItem()
     {
-        BulletGainIncreasePercentage = 1 +  itemLevel*IncreasePercentagePerlevel;
         base.BoughtItem();
+        BulletGainIncreasePercentage = 1 +  (itemLevel*IncreasePercentagePerlevel);
     }
 }

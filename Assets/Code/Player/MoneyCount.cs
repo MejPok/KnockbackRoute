@@ -116,6 +116,7 @@ public class MoneyCount : MonoBehaviour
         {
             SpendMoney(item.itemPrice);
             Debug.Log($"Bought {item.itemName} for {item.itemPrice} money, remaining {Money}");
+            GetComponent<ParticleHolder>().useParticle(transform, 1);
             return true;
         }
         else

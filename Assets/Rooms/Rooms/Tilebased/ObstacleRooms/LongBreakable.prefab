@@ -3286,6 +3286,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5402945149620509869}
     m_Modifications:
+    - target: {fileID: 31595504481434144, guid: 6285a3377ebd08545adfb94e932344fb, type: 3}
+      propertyPath: speedThreshold
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2884234020134364303, guid: 6285a3377ebd08545adfb94e932344fb, type: 3}
       propertyPath: m_Name
       value: Breakable (1)
@@ -3350,7 +3354,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 31595504481434144, guid: 6285a3377ebd08545adfb94e932344fb, type: 3}
       propertyPath: speedThreshold
-      value: 16
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 2884234020134364303, guid: 6285a3377ebd08545adfb94e932344fb, type: 3}
       propertyPath: m_Name

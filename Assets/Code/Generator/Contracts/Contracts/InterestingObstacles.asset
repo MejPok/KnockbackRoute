@@ -16,10 +16,10 @@ MonoBehaviour:
   - requiredTag: Obstacle
     minimumDifficulty: 0
     maximumDifficulty: 5
-    Count: 0
+    Count: 1
     minCount: 1
-    maxCount: 2
-    enableRandomCount: 1
+    maxCount: 1
+    enableRandomCount: 0
   - requiredTag: Lava
     minimumDifficulty: 0
     maximumDifficulty: 5

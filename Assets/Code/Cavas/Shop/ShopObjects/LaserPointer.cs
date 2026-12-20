@@ -11,8 +11,8 @@ namespace Assets.Code.Cavas.Shop.ShopObjects
     {
         public override void BoughtItem()
         {
-            DontShowThisProductAnymore = true;
             base.BoughtItem();
+            DontShowThisProductAnymore = true;
         }
     }
 }

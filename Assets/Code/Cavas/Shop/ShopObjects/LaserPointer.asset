@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LaserPointer
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Code.Cavas.Shop.ShopObjects.LaserPointer
   itemName: LaserPointer
-  itemSprite: {fileID: 8274444552563963842, guid: a7bac932b88abc345be6cbca639b33a1, type: 3}
+  itemSprite: {fileID: 21300000, guid: a7bac932b88abc345be6cbca639b33a1, type: 3}
   itemDescription: Makes the shooting line more visible
   originalPrice: 50
   BulletType: {fileID: 0}

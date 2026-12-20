@@ -49,8 +49,12 @@ public class PauseMenu : MonoBehaviour
 
     public void ReDoTutorial()
     {
-        GetComponent<Tutorial>().ResetTutorial();
+        SceneManager.LoadScene(3);
     }
 
+    public void ExitToMainMenu()
+    {
+        SceneManager.LoadScene(0);
+    }
 
 }

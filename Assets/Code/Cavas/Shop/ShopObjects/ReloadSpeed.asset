@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ReloadSpeed
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Code.Cavas.Shop.ShopObjects.ReloadSpeed
   itemName: ReloadSpeed
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: -4034018572429779500, guid: baea242daff01754da1b37bdaa8f2417, type: 3}
   itemDescription: Decreases reloading time
   originalPrice: 200
   BulletType: {fileID: 0}

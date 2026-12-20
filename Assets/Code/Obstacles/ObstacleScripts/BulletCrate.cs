@@ -11,6 +11,7 @@ public class BulletCrate : MonoBehaviour
         {
             var newPopup = Instantiate(popupPrefab, transform.position, Quaternion.identity);
             BulletGain bulletUpgrade = (BulletGain)UpgradesManager.Instance.FindRightItem("BulletGain");
+
             if (bulletUpgrade != null)
             {
                 PlayerShoot.Instance.GetComponent<BulletInventory>().NormalBulletsCount += (int)((bulletAmount) * bulletUpgrade.BulletGainIncreasePercentage);
@@ -21,7 +22,7 @@ public class BulletCrate : MonoBehaviour
             {
                 PlayerShoot.Instance.GetComponent<BulletInventory>().NormalBulletsCount += (int)(bulletAmount);
                 newPopup.GetComponent<TextPopup>().text = (int)(bulletAmount) + "";
-
+                Debug.Log("Bullet gain upgrade wasnt found");
             }
 
             collision.collider.GetComponentInParent<Rigidbody2D>().linearVelocity = PlayerShoot.Instance.lastVelocity;

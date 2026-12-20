@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BulletCapacity
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Code.Cavas.Shop.ShopObjects.BulletCapacity
   itemName: BulletCapacity
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: -347855569105213026, guid: baea242daff01754da1b37bdaa8f2417, type: 3}
   itemDescription: Increases the number of bullets in your magazine
   originalPrice: 150
   BulletType: {fileID: 0}

@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 5811211814320079452}
   - component: {fileID: 4351360979743123068}
   - component: {fileID: 2207174819489329629}
+  - component: {fileID: 6417016505437155855}
+  - component: {fileID: 1556631313766912836}
   m_Layer: 8
   m_Name: Bullet
   m_TagString: Bullet
@@ -167,9 +169,11 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0, y: 0.5773587}
-      - {x: -0.5, y: -0.28866667}
-      - {x: 0.5, y: -0.28866667}
+    - - {x: 0.40958768, y: 0.90612364}
+      - {x: -0.1459384, y: 1.2523229}
+      - {x: -0.8195189, y: 0.8216996}
+      - {x: -0.93781483, y: -1.4196882}
+      - {x: 0.54864615, y: -1.4379301}
   m_UseDelaunayMesh: 1
 --- !u!96 &2207174819489329629
 TrailRenderer:
@@ -290,3 +294,29 @@ TrailRenderer:
   m_Autodestruct: 1
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &6417016505437155855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724533763905927043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef97f300a9a949448949ab54e7e425af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParticleHolder
+  particles:
+  - {fileID: 167134247696922086, guid: 09e36b41f3c280c4b9665ac8ae6d10f7, type: 3}
+--- !u!114 &1556631313766912836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724533763905927043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fac7be0a0650f6468257e1aa759bbf3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Code.Player.Bullets.BulletHitWallParticle
