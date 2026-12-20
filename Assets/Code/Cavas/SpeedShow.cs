@@ -10,6 +10,7 @@ public class SpeedShow : MonoBehaviour
 
     void Start()
     {
+
         player = PlayerShoot.Instance;
     }
 

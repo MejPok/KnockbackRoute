@@ -10,22 +10,26 @@ public class PointerColor : MonoBehaviour
 
     private void Update()
     {
-        var item = UpgradesManager.Instance.FindRightItem("LaserPointer");
-        if(item != null)
+        if(UpgradesManager.Instance != null)
         {
-            LaserPointer = (item.itemLevel == 1);
-        }
+            var item = UpgradesManager.Instance.FindRightItem("LaserPointer");
+            if (item != null)
+            {
+                LaserPointer = (item.itemLevel == 1);
+            }
 
-        if (LaserPointer)
-        {
-            classicalPointer.SetActive(false);
-            laserPointer.SetActive(true);
+            if (LaserPointer)
+            {
+                classicalPointer.SetActive(false);
+                laserPointer.SetActive(true);
 
-        } else
-        {
-            classicalPointer.SetActive(true);
-            laserPointer.SetActive(false);
+            }
+            else
+            {
+                classicalPointer.SetActive(true);
+                laserPointer.SetActive(false);
 
+            }
         }
     }
 

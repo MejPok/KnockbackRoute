@@ -15,4 +15,9 @@ public class StaleCanvas : MonoBehaviour
             Destroy(this.gameObject);
         }
     }
+
+    private void OnDestroy()
+    {
+        alreadyExisting = false;
+    }
 }

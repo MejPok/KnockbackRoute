@@ -180,3 +180,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletCrate
   bulletAmount: 12
+  popupPrefab: {fileID: 1479995815455918232, guid: 86e084cd3b99a0944b1c8c8fc81c4262, type: 3}

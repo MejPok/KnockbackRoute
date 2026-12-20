@@ -18,9 +18,17 @@ public class BulletInventory : MonoBehaviour
     {
         get
         {
-            var item = (BulletCapacity)UpgradesManager.Instance.FindRightItem("BulletCapacity");
+            if(UpgradesManager.Instance != null)
+            {
+                var item = (BulletCapacity)UpgradesManager.Instance.FindRightItem("BulletCapacity");
+                return OriginalMaxMagazineSize + item.AdditionalBullets;
 
-            return OriginalMaxMagazineSize + item.AdditionalBullets;
+            } else
+            {
+                return OriginalMaxMagazineSize;
+
+            }
+
         } 
     }
 
@@ -62,10 +70,17 @@ public class BulletInventory : MonoBehaviour
         if (Reloading)
         {
             reloadTimer += Time.deltaTime;
-            var item = (ReloadSpeed)UpgradesManager.Instance.FindRightItem("ReloadSpeed");
+            float setReloadSpeed = ReloadSpeed;
 
-            reloadCircle.SetProgress(reloadTimer / ReloadSpeed - item.ReloadSpeedDecrease);
-            if (reloadTimer >= ReloadSpeed - item.ReloadSpeedDecrease)
+            if(UpgradesManager.Instance != null)
+            {
+                var item = (ReloadSpeed)UpgradesManager.Instance.FindRightItem("ReloadSpeed");
+                setReloadSpeed -= item.ReloadSpeedDecrease;
+
+            }
+            reloadCircle.SetProgress(reloadTimer / setReloadSpeed);
+
+            if (reloadTimer >= setReloadSpeed)
             {
                 reloadTimer = 0;
                 Reloading = false;
